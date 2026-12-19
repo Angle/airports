@@ -82,5 +82,7 @@ class AirportLibraryTest extends TestCase
         $airport = AirportLibrary::findNearest($lat, $lon);
         $this->assertInstanceOf('\Angle\Airports\Airport', $airport);
         $this->assertEquals('NTR', $airport->iata);
+        $this->assertEquals('NTR', AirportLibrary::findNearest($lat, $lon, null)->iata);
+        $this->assertEquals('NTR', AirportLibrary::findNearest($lat, $lon, array())->iata);
     }
 }
