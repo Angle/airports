@@ -96,13 +96,13 @@ abstract class AirportLibrary
      *                             If null or empty, searches all airports.
      * @return Airport|null
      */
-    public static function findNearest($lat, $lon, array $types = null)
+    public static function findNearest($lat, $lon, $types = null)
     {
         $minDistance = 99999999; // Fallback for PHP 5.3 (no PHP_FLOAT_MAX)
         $nearest = null;
 
         // Decide the dataset: filter by type or use all
-        if ($types && count($types) > 0) {
+        if ($types !== null && $types !== array()) {
             $dataset = self::findByTypes($types);
         } else {
             $dataset = self::$library;
